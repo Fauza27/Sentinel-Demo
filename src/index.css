@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Status Colors */
+  --color-status-normal: hsl(var(--status-normal));
+  --color-status-caution: hsl(var(--status-caution));
+  --color-status-warning: hsl(var(--status-warning));
+  --color-status-critical: hsl(var(--status-critical));
+  --color-status-maintenance: hsl(var(--status-maintenance));
+
+  /* Custom Easings */
+  --ease-sidebar: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- BASE LAYER --- */
+@layer base {
+  :root {
+    /* Theme Variables */
+    --background: 263 70% 4%;
+    --foreground: 270 20% 95%;
+    --card: 263 60% 12%;
+    --card-foreground: 270 20% 98%;
+    --popover: 263 65% 10%;
+    --popover-foreground: 270 20% 95%;
+    --primary: 271 76% 62%;
+    --primary-foreground: 270 20% 98%;
+    --secondary: 263 50% 20%;
+    --secondary-foreground: 270 20% 98%;
+    --muted: 263 40% 18%;
+    --muted-foreground: 270 15% 80%;
+    --accent: 280 80% 65%;
+    --accent-foreground: 270 20% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 263 30% 25%;
+    --input: 263 35% 22%;
+    --ring: 271 76% 62%;
+    --radius: 0.75rem;
+
+    /* Status Color*/
+    --status-normal: 142 65% 48%;
+    --status-caution: 80 55% 48%;
+    --status-warning: 48 80% 50%;
+    --status-critical: 0 65% 48%;
+    --status-maintenance: 217 70% 55%;
+  }
+
+  *, ::after, ::before {
+    box-sizing: border-box;
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Optimize for mobile performance */
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    antialiased: true;
+    background-image: 
+      radial-gradient(at 0% 0%, hsl(271 76% 20% / 0.2) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsl(280 80% 25% / 0.2) 0px, transparent 50%);
+    min-height: 100vh;
+    /* Performance optimizations */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: none;
+  }
+
+  /* Optimize for mobile interactions */
+  button, [role="button"], input[type="submit"], input[type="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* --- UTILITIES LAYER --- */
+@layer utilities {
+  .sidebar-transition {
+    transition-property: width, min-width, flex-basis, margin, transform;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: width, margin; 
+  }
+
+  /* Glass Effects */
+  .glass-card {
+    background: linear-gradient(135deg, hsl(263 60% 12% / 0.6) 0%, hsl(263 50% 15% / 0.8) 100%);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(263 30% 25% / 0.5);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 20px hsl(271 76% 62% / 0.3);
+  }
+
+  .hover\:glow-border:hover {
+    box-shadow: 0 0 20px hsl(271 76% 62% / 0.3);
+  }
+
+  /* Custom Gradients */
+  .text-gradient-purple {
+    background-image: linear-gradient(to right, #a855f7, #7e22ce);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-purple-pink {
+    background-image: linear-gradient(to right, #a855f7, #ec4899);
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Helper Classes for Status */
+  .status-normal { @apply text-status-normal; }
+  .status-caution { @apply text-status-caution; }
+  .status-warning { @apply text-status-warning; }
+  .status-critical { @apply text-status-critical; }
+  .status-maintenance { @apply text-status-maintenance; }
+  
+  .bg-status-normal { @apply bg-status-normal; }
+  .bg-status-caution { @apply bg-status-caution; }
+  .bg-status-warning { @apply bg-status-warning; }
+  .bg-status-critical { @apply bg-status-critical; }
+  .bg-status-maintenance { @apply bg-status-maintenance; }
+
+  /* Touch-friendly interactions */
+  .touch-manipulation {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    /* Minimum touch target size for mobile */
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Performance optimizations */
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .will-change-opacity {
+    will-change: opacity;
+  }
+
+  .gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Mobile-optimized blur */
+  @media (max-width: 768px) {
+    .blur-\[150px\] {
+      filter: blur(100px);
+    }
+    
+    .blur-\[100px\] {
+      filter: blur(75px);
+    }
+  }
+
+  /* Mobile-specific improvements */
+  @media (max-width: 768px) {
+    /* Improve touch targets */
+    button, [role="button"] {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    /* Better text readability on mobile */
+    .text-xs {
+      font-size: 0.75rem;
+      line-height: 1.2;
+    }
+
+    /* Improved spacing for mobile */
+    .space-y-1 > * + * {
+      margin-top: 0.25rem;
+    }
+
+    .space-y-2 > * + * {
+      margin-top: 0.5rem;
+    }
+
+    /* Mobile-friendly modal sizing */
+    [role="dialog"] {
+      margin: 0.5rem;
+    }
+
+    /* Better table overflow handling */
+    .overflow-x-auto {
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  /* Tablet-specific improvements */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    /* Optimize for tablet layouts */
+    .grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* High DPI display improvements */
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Sharper borders on high DPI displays */
+    .border {
+      border-width: 0.5px;
+    }
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Custom Scrollbar Styles for Chatbot Page */
+[data-testid="chat-container"],
+[data-testid="chat-container"] *,
+[data-testid="thread-list-desktop"],
+[data-testid="thread-list-desktop"] *,
+[data-testid="chat-messages"],
+[data-testid="chat-messages"] * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.4) transparent;
+}
+
+[data-testid="chat-container"]::-webkit-scrollbar,
+[data-testid="chat-container"] *::-webkit-scrollbar,
+[data-testid="thread-list-desktop"]::-webkit-scrollbar,
+[data-testid="thread-list-desktop"] *::-webkit-scrollbar,
+[data-testid="chat-messages"]::-webkit-scrollbar,
+[data-testid="chat-messages"] *::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+[data-testid="chat-container"]::-webkit-scrollbar-track,
+[data-testid="chat-container"] *::-webkit-scrollbar-track,
+[data-testid="thread-list-desktop"]::-webkit-scrollbar-track,
+[data-testid="thread-list-desktop"] *::-webkit-scrollbar-track,
+[data-testid="chat-messages"]::-webkit-scrollbar-track,
+[data-testid="chat-messages"] *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-testid="chat-container"]::-webkit-scrollbar-thumb,
+[data-testid="chat-container"] *::-webkit-scrollbar-thumb,
+[data-testid="thread-list-desktop"]::-webkit-scrollbar-thumb,
+[data-testid="thread-list-desktop"] *::-webkit-scrollbar-thumb,
+[data-testid="chat-messages"]::-webkit-scrollbar-thumb,
+[data-testid="chat-messages"] *::-webkit-scrollbar-thumb {
+  background-color: rgba(168, 85, 247, 0.4);
+  border-radius: 9999px;
+}
+
+[data-testid="chat-container"]::-webkit-scrollbar-thumb:hover,
+[data-testid="chat-container"] *::-webkit-scrollbar-thumb:hover,
+[data-testid="thread-list-desktop"]::-webkit-scrollbar-thumb:hover,
+[data-testid="thread-list-desktop"] *::-webkit-scrollbar-thumb:hover,
+[data-testid="chat-messages"]::-webkit-scrollbar-thumb:hover,
+[data-testid="chat-messages"] *::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(168, 85, 247, 0.6);
+}

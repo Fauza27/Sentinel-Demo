@@ -1,0 +1,7 @@
+services:
+  frontend:
+    image: ghcr.io/ayamganja/front-end:latest
+    container_name: sentinel
+    restart: always
+    ports:
+      - "8000:80"
